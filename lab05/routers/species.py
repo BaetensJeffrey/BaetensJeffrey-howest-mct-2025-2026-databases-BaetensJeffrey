@@ -18,4 +18,4 @@ async def get_species(repo: Annotated[SpeciesRepository, Depends(get_species_rep
 
 @router.post("/", response_model=Species)
 async def add_species(species: SpeciesCreate, repo: Annotated[SpeciesRepository, Depends(get_species_repository)]):
-    return repo.insert(payload)
+    return repo.insert(species)
